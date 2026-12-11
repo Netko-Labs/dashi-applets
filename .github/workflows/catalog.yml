@@ -41,6 +41,9 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: ${{ env.BUN_VERSION }}
+      # The SDK imports @dashi/shape, a Dashi workspace package with no dependencies: link it where Dashi's own install would.
+      - name: Link @dashi/shape inside the Dashi checkout
+        run: mkdir -p dashiOS/node_modules/@dashi && ln -s ../../packages/shape dashiOS/node_modules/@dashi/shape
       - name: Test and typecheck
         working-directory: dashi-applets
         run: |
@@ -91,6 +94,9 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: ${{ env.BUN_VERSION }}
+      # The SDK imports @dashi/shape, a Dashi workspace package with no dependencies: link it where Dashi's own install would.
+      - name: Link @dashi/shape inside the Dashi checkout
+        run: mkdir -p dashiOS/node_modules/@dashi && ln -s ../../packages/shape dashiOS/node_modules/@dashi/shape
       - uses: actions/download-artifact@v4
         with:
           name: release

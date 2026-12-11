@@ -31,7 +31,7 @@ const run = (argv: string[], cwd: string): void => {
 /** The applet's package.json with its file: dependencies on Dashi and mirin pointed at these checkouts. */
 export function pointDependencies(text: string, sdk: string, mirin: string): string {
   const pkg = JSON.parse(text) as Record<string, Record<string, string> | unknown>;
-  for (const field of ["dependencies", "devDependencies", "peerDependencies"]) {
+  for (const field of ["dependencies", "devDependencies", "peerDependencies", "overrides"]) {
     const deps = pkg[field] as Record<string, string> | undefined;
     if (!deps) continue;
     for (const [name, spec] of Object.entries(deps)) {
