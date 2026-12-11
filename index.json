@@ -1,7 +1,108 @@
 {
   "format": 1,
-  "generated": "2026-11-09T09:25:19.098Z",
+  "generated": "2026-12-11T23:56:57.823Z",
   "applets": [
+    {
+      "manifest": {
+        "id": "dev.netko.asus",
+        "name": "ASUS Control",
+        "version": "0.3.1",
+        "dashi": ">=0.5",
+        "entry": "src/main.tsx",
+        "summary": "Fans, power and lights for ROG and TUF laptops.",
+        "description": "Power modes in sync with Fn F5, their recipes plugged in and on battery, fan curves you drag, the lid's Slash bar previewed as it will play, the keyboard light, sensors with an hour of history, and the advanced controls: the Curve Optimizer with a countdown, power limits, boost and the graphics card's limits. On top of Dashi's own power modes, not beside them; the lid light, the fans and the processor are tiles in Control Center too.",
+        "author": {
+          "name": "Netko Labs",
+          "url": "https://github.com/Netko-Labs"
+        },
+        "license": "MIT",
+        "source": "https://github.com/Netko-Labs/asus-control",
+        "categories": [
+          "hardware"
+        ],
+        "when": {
+          "vendor": [
+            "ASUSTeK COMPUTER INC."
+          ],
+          "laptop": true
+        },
+        "permissions": [
+          "hardware.power",
+          "hardware.lighting",
+          "hardware.fans",
+          "hardware.tuning",
+          "power.mode",
+          "controls"
+        ],
+        "screenshots": [
+          "screenshots/popover-dark.png",
+          "screenshots/window-dark.png",
+          "screenshots/window-light.png"
+        ],
+        "icon": "assets/icon.svg",
+        "controls": [
+          {
+            "id": "lid",
+            "kind": "toggle",
+            "title": "Lid light",
+            "icon": "assets/controls/lid-light.svg",
+            "sizes": [
+              "round",
+              "wide"
+            ]
+          },
+          {
+            "id": "fans",
+            "kind": "choice",
+            "title": "Fans",
+            "icon": "assets/controls/fan.svg",
+            "sizes": [
+              "wide",
+              "round"
+            ],
+            "choices": [
+              "Quiet",
+              "Auto",
+              "Max"
+            ]
+          },
+          {
+            "id": "cpu",
+            "kind": "status",
+            "title": "CPU",
+            "icon": "assets/controls/cpu.svg",
+            "sizes": [
+              "wide",
+              "round"
+            ]
+          }
+        ]
+      },
+      "authorKey": "RWR/WGCZO29dDpc/9VbxmO4txCfRA5Z9alhY0VsczuEeVNaVb4IyLg2O",
+      "reviewed": false,
+      "source": {
+        "url": "https://github.com/Netko-Labs/asus-control",
+        "commit": "73bf70cf29ef0b7b6f5bbd2b17c3c8a2fa35dbce"
+      },
+      "icon": "https://raw.githubusercontent.com/Netko-Labs/dashi-applets/main/applets/dev.netko.asus/assets/icon.svg",
+      "screenshots": [
+        "https://raw.githubusercontent.com/Netko-Labs/dashi-applets/main/applets/dev.netko.asus/screenshots/popover-dark.png",
+        "https://raw.githubusercontent.com/Netko-Labs/dashi-applets/main/applets/dev.netko.asus/screenshots/window-dark.png",
+        "https://raw.githubusercontent.com/Netko-Labs/dashi-applets/main/applets/dev.netko.asus/screenshots/window-light.png"
+      ],
+      "versions": [
+        {
+          "version": "0.3.1",
+          "dashi": ">=0.5",
+          "url": "https://github.com/Netko-Labs/dashi-applets/releases/download/dev.netko.asus-0.3.1/dev.netko.asus-0.3.1.dashi-applet",
+          "sha256": "90f9d61087d0122ba848a487101e6c358548e519eff5cb0fc3330b7119e8ff94",
+          "size": 179356,
+          "signature": "untrusted comment: signature from minisign secret key\nRUR/WGCZO29dDo578P879xMQqAatokDsD1+PM7LDctWt56DSgLmAoWTAoIWM483I+VIt721RuA6HMe46hU5zIy6mudvldTi/WgE=\ntrusted comment: dashi-applet dev.netko.asus 0.3.1 sha256:90f9d61087d0122ba848a487101e6c358548e519eff5cb0fc3330b7119e8ff94\nwfseJZawaMPrAteoO5i8yqM9Ct1/ew+bEBOhEA2FFfBW2AuK8f4dHDKmN1D/S7CE4WhIeK3k+t7cPY0etu8iAQ==\n",
+          "released": "2026-12-11"
+        }
+      ],
+      "pulled": []
+    },
     {
       "manifest": {
         "id": "dev.netko.asus-control",
@@ -53,7 +154,12 @@
           "released": "2026-11-07"
         }
       ],
-      "pulled": []
+      "pulled": [
+        {
+          "version": "0.1.0",
+          "reason": "Replaced by ASUS Control (dev.netko.asus): get it in Packages."
+        }
+      ]
     }
   ]
 }
