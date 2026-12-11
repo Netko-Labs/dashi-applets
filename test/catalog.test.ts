@@ -120,7 +120,7 @@ test("a folder that isn't right is a problem, not a crash", async () => {
   expect(() => buildIndex(root, "Netko-Labs/dashi-applets")).toThrow();
 });
 
-test("the rebuild points an applet's SDK and mirin dependencies at CI's checkouts", () => {
+test("the rebuild points an applet's SDK and mirin dependencies, overrides too, at CI's checkouts", () => {
   const pkg = JSON.stringify({
     dependencies: {
       "@dashi/applet": "file:/home/pejedev/Developer/dashiOS/packages/applet",
@@ -128,8 +128,11 @@ test("the rebuild points an applet's SDK and mirin dependencies at CI's checkout
       "@mirinjs/metal": "file:/home/pejedev/Developer/mirin/packages/mirin-metal",
       react: "^19.2.0",
     },
+    overrides: { "@dashi/shape": "file:../dashiOS/packages/shape" },
   });
-  expect(JSON.parse(pointDependencies(pkg, "/ci/dashiOS", "/ci/mirin")).dependencies).toEqual({
+  const pointed = JSON.parse(pointDependencies(pkg, "/ci/dashiOS", "/ci/mirin"));
+  expect(pointed.overrides).toEqual({ "@dashi/shape": "file:/ci/dashiOS/packages/shape" });
+  expect(pointed.dependencies).toEqual({
     "@dashi/applet": "file:/ci/dashiOS/packages/applet",
     "@dashi/ui": "file:/ci/dashiOS/packages/dashi-ui",
     "@mirinjs/metal": "file:/ci/mirin/packages/mirin-metal",
